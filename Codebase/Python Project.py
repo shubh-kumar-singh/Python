@@ -17,22 +17,26 @@ def view_all_product():
     for i in products:
         print(f"{i} : Rs.{products[i]}")
 
+
 def add():
     view_all_product()
     product = input("Enter Product Name:- ")
     if product in products:
         if product not in cart:
             cart[product]=0
-        quantity = int(input("Enter Quantity:- "))
-        if quantity<1:
-            print("Minimum 1 quantity is allowed")
-            return
-        
-        cart[product] += quantity
+        quantity = input("Enter Quantity:- ")
+        if quantity.isnumeric():
+            if int(quantity)<1:
+                print("Minimum 1 quantity is allowed")
+                return
+            
+            cart[product] += int(quantity)
+        else:
+            print("The quantity must be numeric")
         
     else:
         print("Invalid Product!!!")
-    
+      
 
 def remove():
     if len(cart)==0:
